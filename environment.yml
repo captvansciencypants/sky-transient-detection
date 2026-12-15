@@ -1,0 +1,16 @@
+# Conda environment for the all-sky transient pipeline
+#   conda env create -f environment.yml
+#   conda activate allsky-transients
+#   python detect_transients.py VIDEO.webm --out OUTDIR
+name: allsky-transients
+channels:
+  - conda-forge
+dependencies:
+  - python>=3.11,<3.14
+  - numpy>=1.24
+  - opencv>=4.8          # conda-forge build includes FFmpeg, needed to decode .webm (VP9)
+  - scipy>=1.10
+  - astropy>=6.0         # sky coordinates / FITS WCS (allsky_wcs.py, crossmatch_alerts.py)
+  - matplotlib>=3.7      # sky_map.png
+  - tesseract>=5         # OCR program that reads the timestamp overlay
+  - pytesseract>=0.3.10  # Python interface to tesseract
